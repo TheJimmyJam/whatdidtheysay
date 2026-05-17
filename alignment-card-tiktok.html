@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trump on TikTok — What Did They Say?</title>
+<style>
+  :root {
+    --ink: #111;
+    --ink-soft: #444;
+    --rule: #d8d8d8;
+    --paper: #fafaf7;
+    --card: #ffffff;
+    --red: #b3261e;
+    --green: #1f6f3c;
+    --amber: #b8860b;
+    --mute: #6b6b6b;
+    --serif: "Georgia", "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .masthead {
+    border-bottom: 3px solid var(--ink);
+    background: var(--card);
+  }
+  .masthead-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 22px 28px 18px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand .q { color: var(--red); }
+  .tagline {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mute);
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 28px 80px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .card-head {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--card);
+  }
+  .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--mute);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .subject-line {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .subject-line strong { color: var(--ink); }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 28px;
+    background: #f4f1ea;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .rating-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #fff;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+  }
+  .rating-pill::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: inline-block;
+  }
+  .rating-label { color: var(--mute); }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 720px) {
+    .split { grid-template-columns: 1fr; }
+  }
+  .pane {
+    padding: 26px 28px;
+  }
+  .pane.said { border-right: 1px solid var(--rule); }
+  @media (max-width: 720px) {
+    .pane.said { border-right: none; border-bottom: 1px solid var(--rule); }
+  }
+  .pane h3 {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin: 0 0 14px;
+    color: var(--mute);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pane h3::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .quote {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .quote::before { content: "\201C"; color: var(--mute); margin-right: 2px; }
+  .quote::after { content: "\201D"; color: var(--mute); margin-left: 2px; }
+  .attribution {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .attribution .date {
+    display: block;
+    font-size: 12px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    font-size: 13px;
+    border-top: 1px dashed var(--rule);
+    padding-top: 12px;
+  }
+  .meta-list li { margin-bottom: 6px; }
+  .meta-list .label {
+    color: var(--mute);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    display: inline-block;
+    width: 96px;
+  }
+  .src {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+  }
+  .src:hover { text-decoration-color: var(--red); }
+
+  .timeline-section {
+    padding: 26px 28px;
+    border-top: 1px solid var(--rule);
+    background: #faf8f3;
+  }
+  .timeline-section h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin: 0 0 16px;
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--rule);
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 30px;
+    padding-bottom: 18px;
+    font-size: 14px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--ink);
+  }
+  .tl-item.action-said::before { border-color: var(--red); }
+  .tl-item.action-did::before { border-color: var(--green); }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .tl-body { color: var(--ink); }
+  .tl-body strong { font-weight: 600; }
+
+  .analysis {
+    padding: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .analysis h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin: 0 0 14px;
+  }
+  .analysis p {
+    margin: 0 0 14px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .analysis p:last-child { margin-bottom: 0; }
+
+  .caveat-box {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: #f4f1ea;
+    border-left: 3px solid var(--amber);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .caveat-box strong {
+    color: var(--ink);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .sources {
+    padding: 24px 28px 28px;
+    border-top: 1px solid var(--rule);
+    background: #faf8f3;
+  }
+  .sources h2 {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin: 0 0 14px;
+    color: var(--mute);
+  }
+  .source-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+  }
+  .source-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .source-list li:last-child { border-bottom: none; }
+  .source-list .stype {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mute);
+    padding-top: 2px;
+  }
+  .source-list a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+  }
+  .source-list a:hover { text-decoration-color: var(--red); }
+
+  .footer-actions {
+    display: flex;
+    gap: 10px;
+    padding: 20px 28px;
+    border-top: 1px solid var(--rule);
+    background: var(--card);
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 8px 14px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn.ghost { border-color: var(--rule); color: var(--ink-soft); }
+  .btn.ghost:hover { border-color: var(--ink); background: var(--card); color: var(--ink); }
+
+  .editorial-footnote {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--mute);
+    text-align: center;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">What Did They Say<span class="q">?</span></div>
+    <div class="tagline">Public Words. Public Records.</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <article class="card">
+
+    <div class="card-head">
+      <div class="kicker">Alignment Card &middot; #001</div>
+      <h1 class="card-title">Trump said TikTok had to be banned. Then he saved it.</h1>
+      <div class="subject-line">
+        Subject: <strong>Donald J. Trump</strong> &nbsp;&middot;&nbsp; 45th &amp; 47th President of the United States &nbsp;&middot;&nbsp; Republican
+        &nbsp;&middot;&nbsp; Topic: <strong>TikTok / ByteDance divestiture</strong>
+      </div>
+    </div>
+
+    <div class="rating-row">
+      <span class="rating-pill">Mixed &mdash; Context-Dependent</span>
+      <span class="rating-label">Editorially reviewed. The end-state outcome partially aligns with the 2020 demand; the stated rationale for the reversal does not.</span>
+    </div>
+
+    <div class="split">
+
+      <section class="pane said">
+        <h3>What he said</h3>
+        <p class="quote">As far as TikTok is concerned, we&rsquo;re banning them from the United States.</p>
+        <div class="attribution">
+          <span class="date">July 31, 2020 &middot; Aboard Air Force One</span>
+          Donald J. Trump, to reporters
+        </div>
+        <ul class="meta-list">
+          <li><span class="label">Office held</span> President (1st term)</li>
+          <li><span class="label">Venue</span> Press gaggle, Air Force One</li>
+          <li><span class="label">Source</span> <a class="src" href="https://www.cnbc.com/2020/07/31/trump-says-he-will-ban-tiktok-through-executive-action-as-soon-as-saturday.html" target="_blank" rel="noopener">CNBC contemporaneous report</a></li>
+          <li><span class="label">Corroboration</span> <a class="src" href="https://www.washingtonpost.com/technology/2020/07/31/tiktok-trump-divestiture/" target="_blank" rel="noopener">Washington Post</a>, <a class="src" href="https://www.nbcnews.com/politics/donald-trump/trump-may-force-tiktok-sell-its-u-s-operations-n1235525" target="_blank" rel="noopener">NBC News</a></li>
+          <li><span class="label">Verified</span> Multiple wire reports same day; consistent quote across outlets.</li>
+        </ul>
+      </section>
+
+      <section class="pane did">
+        <h3>What he did (later)</h3>
+        <p class="quote">I hereby order the Attorney General not to take any action on behalf of the United States to enforce the Act for a period of 75 days from today&hellip;</p>
+        <div class="attribution">
+          <span class="date">January 20, 2025 &middot; Executive Order 14166</span>
+          Donald J. Trump, signed first day of 2nd term
+        </div>
+        <ul class="meta-list">
+          <li><span class="label">Office held</span> President (2nd term)</li>
+          <li><span class="label">Action type</span> Executive Order &mdash; enforcement delay</li>
+          <li><span class="label">Citation</span> EO 14166, &ldquo;Application of Protecting Americans From Foreign Adversary Controlled Applications Act to TikTok&rdquo;</li>
+          <li><span class="label">Source</span> <a class="src" href="https://www.federalregister.gov/documents/full_text/html/2025/01/30/2025-02087.html" target="_blank" rel="noopener">Federal Register (full text)</a></li>
+          <li><span class="label">Corroboration</span> <a class="src" href="https://www.whitehouse.gov/presidential-actions/2025/01/application-of-protecting-americans-from-foreign-adversary-controlled-applications-act-to-tiktok/" target="_blank" rel="noopener">White House</a></li>
+          <li><span class="label">Outcome</span> Ban enforcement paused; TikTok continued operating in U.S.</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <section class="timeline-section">
+      <h2>Full timeline</h2>
+      <ul class="timeline">
+
+        <li class="tl-item action-said">
+          <span class="tl-date">July 31, 2020</span>
+          <div class="tl-body"><strong>Said:</strong> Aboard Air Force One, Trump tells reporters his administration is &ldquo;banning&rdquo; TikTok from the United States.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">August 6, 2020</span>
+          <div class="tl-body"><strong>Did:</strong> Signed <a class="src" href="https://www.federalregister.gov/documents/2020/08/11/2020-17699/addressing-the-threat-posed-by-tiktok-and-taking-additional-steps-to-address-the-national-emergency" target="_blank" rel="noopener">Executive Order 13942</a>, declaring TikTok a national security threat and directing the Commerce Department to prohibit transactions with ByteDance. EO cited &ldquo;credible evidence&rdquo; ByteDance could threaten national security and allow China to &ldquo;build dossiers of personal information for blackmail.&rdquo;</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">August 14, 2020</span>
+          <div class="tl-body"><strong>Did:</strong> Issued follow-on EO ordering ByteDance to divest its U.S. TikTok operations within 90 days. Courts subsequently blocked enforcement on First Amendment and due process grounds.</div>
+        </li>
+
+        <li class="tl-item action-said">
+          <span class="tl-date">March 2024</span>
+          <div class="tl-body"><strong>Said:</strong> Reversed position publicly. Trump told CNBC a TikTok ban would benefit Facebook &mdash; which he has called &ldquo;an enemy of the people&rdquo; and blamed for his 2020 loss. <a class="src" href="https://www.politifact.com/factchecks/2025/jan/16/donald-trump/flip-flop-trump-now-opposes-a-tiktok-ban-in-2020-h/" target="_blank" rel="noopener">PolitiFact rated the reversal a &ldquo;Full Flop.&rdquo;</a></div>
+        </li>
+
+        <li class="tl-item action-said">
+          <span class="tl-date">September 2024</span>
+          <div class="tl-body"><strong>Said:</strong> Truth Social video: &ldquo;For all of those who want to save TikTok in America, vote Trump.&rdquo;</div>
+        </li>
+
+        <li class="tl-item action-said">
+          <span class="tl-date">December 16, 2024</span>
+          <div class="tl-body"><strong>Said:</strong> At Mar-a-Lago press conference: &ldquo;I have a warm spot in my heart for TikTok.&rdquo;</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">January 20, 2025</span>
+          <div class="tl-body"><strong>Did:</strong> Signed <a class="src" href="https://www.federalregister.gov/documents/full_text/html/2025/01/30/2025-02087.html" target="_blank" rel="noopener">Executive Order 14166</a> on Inauguration Day, directing the DOJ not to enforce the divest-or-ban law for 75 days. The Act&rsquo;s prohibitions had taken effect January 19, 2025.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">April 4, 2025</span>
+          <div class="tl-body"><strong>Did:</strong> Signed <a class="src" href="https://www.federalregister.gov/documents/2025/04/09/2025-06162/extending-the-tiktok-enforcement-delay" target="_blank" rel="noopener">EO 14258</a>, extending the enforcement delay to June 19, 2025.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">June 19, 2025</span>
+          <div class="tl-body"><strong>Did:</strong> Signed EO 14310, extending the delay again to September 17, 2025.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">September 16, 2025</span>
+          <div class="tl-body"><strong>Did:</strong> Signed <a class="src" href="https://www.federalregister.gov/documents/2025/09/23/2025-18482/further-extending-the-tiktok-enforcement-delay" target="_blank" rel="noopener">EO 14350</a>, extending the delay to December 16, 2025.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">September 25, 2025</span>
+          <div class="tl-body"><strong>Did:</strong> Signed <a class="src" href="https://www.federalregister.gov/documents/2025/09/30/2025-19139/saving-tiktok-while-protecting-national-security" target="_blank" rel="noopener">EO 14352</a>, &ldquo;Saving TikTok While Protecting National Security&rdquo; &mdash; approved a framework requiring ByteDance to divest to under 20% ownership, with Oracle as security partner.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">December 18, 2025</span>
+          <div class="tl-body"><strong>Did:</strong> ByteDance formally signed the divestiture deal. Oracle, Silver Lake, and MGX took ~45% of new U.S. entity.</div>
+        </li>
+
+        <li class="tl-item action-did">
+          <span class="tl-date">January 22, 2026</span>
+          <div class="tl-body"><strong>Did:</strong> TikTok USDS Joint Venture LLC formally established. ByteDance retained ~20%; algorithm placed under U.S. control via Oracle.</div>
+        </li>
+
+      </ul>
+    </section>
+
+    <section class="analysis">
+      <h2>Our reading</h2>
+      <p>In 2020, President Trump described TikTok&rsquo;s Chinese ownership as an urgent national security threat that required immediate action &mdash; a divestiture in 90 days or an outright ban. The premise of that position was that continued Chinese-controlled operation of TikTok in the United States was unacceptable on its face.</p>
+
+      <p>In 2024, candidate Trump publicly reversed. His stated rationale was not that the underlying security assessment had changed, but that banning TikTok would benefit Facebook, a company he holds politically responsible for his 2020 election loss. On Inauguration Day 2025, he signed an executive order directing the Department of Justice not to enforce the bipartisan divest-or-ban law that had just taken effect. That delay was extended four times across 2025.</p>
+
+      <p>The end state &mdash; a divestiture in which ByteDance retains less than 20% of the U.S. entity and Oracle controls the algorithm and U.S. user data &mdash; is, in substance, close to what 2020-Trump demanded. The 2025 outcome is not a wholesale abandonment of the 2020 security position.</p>
+
+      <p>But the path matters. For roughly twelve months in 2025, the same Chinese-owned TikTok that 2020-Trump called an urgent threat continued to operate in the United States under presidential non-enforcement. The reversal was justified publicly in terms of political calculation regarding a rival platform, not in terms of changed security analysis. Both things are documented and traceable to primary sources. A careful reader can hold them at the same time.</p>
+
+      <div class="caveat-box">
+        <strong>Caveats &amp; counter-arguments</strong>
+        Trump and his allies can credibly argue that (a) the 2025 deal achieves the 2020 goal &mdash; Chinese divestiture &mdash; through negotiation rather than a court-blocked ban; (b) the 90-day timeline in 2020 was always aspirational and the courts in fact stopped enforcement at that time; and (c) tolerating the app during deal negotiation is materially different from tolerating it indefinitely. None of these arguments resolve the contradiction between the 2020 framing (the threat is urgent, the app must be banned) and the 2024 campaign framing (save TikTok), but they are relevant context.
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources cited</h2>
+      <ul class="source-list">
+        <li><span class="stype">Quote &middot; 2020</span><a href="https://www.cnbc.com/2020/07/31/trump-says-he-will-ban-tiktok-through-executive-action-as-soon-as-saturday.html" target="_blank" rel="noopener">CNBC &mdash; Trump says he will ban TikTok through executive action (July 31, 2020)</a></li>
+        <li><span class="stype">Quote &middot; 2020</span><a href="https://www.washingtonpost.com/technology/2020/07/31/tiktok-trump-divestiture/" target="_blank" rel="noopener">Washington Post &mdash; Trump says he plans to bar TikTok from operating in the U.S.</a></li>
+        <li><span class="stype">EO &middot; 2020</span><a href="https://www.federalregister.gov/documents/2020/08/11/2020-17699/addressing-the-threat-posed-by-tiktok-and-taking-additional-steps-to-address-the-national-emergency" target="_blank" rel="noopener">Federal Register &mdash; EO 13942: Addressing the Threat Posed by TikTok</a></li>
+        <li><span class="stype">Quote &middot; 2024</span><a href="https://www.politifact.com/factchecks/2025/jan/16/donald-trump/flip-flop-trump-now-opposes-a-tiktok-ban-in-2020-h/" target="_blank" rel="noopener">PolitiFact &mdash; Flip-flop: Trump now opposes TikTok ban</a></li>
+        <li><span class="stype">EO &middot; 2025</span><a href="https://www.federalregister.gov/documents/full_text/html/2025/01/30/2025-02087.html" target="_blank" rel="noopener">Federal Register &mdash; EO 14166: Application of PAFACAA to TikTok (full text)</a></li>
+        <li><span class="stype">EO &middot; 2025</span><a href="https://www.federalregister.gov/documents/2025/04/09/2025-06162/extending-the-tiktok-enforcement-delay" target="_blank" rel="noopener">Federal Register &mdash; EO 14258: Extending the TikTok Enforcement Delay</a></li>
+        <li><span class="stype">EO &middot; 2025</span><a href="https://www.federalregister.gov/documents/2025/09/23/2025-18482/further-extending-the-tiktok-enforcement-delay" target="_blank" rel="noopener">Federal Register &mdash; EO 14350: Further Extending the TikTok Enforcement Delay</a></li>
+        <li><span class="stype">EO &middot; 2025</span><a href="https://www.federalregister.gov/documents/2025/09/30/2025-19139/saving-tiktok-while-protecting-national-security" target="_blank" rel="noopener">Federal Register &mdash; EO 14352: Saving TikTok While Protecting National Security</a></li>
+        <li><span class="stype">White House</span><a href="https://www.whitehouse.gov/presidential-actions/2025/09/saving-tiktok-while-protecting-national-security/" target="_blank" rel="noopener">White House &mdash; Saving TikTok While Protecting National Security (full text)</a></li>
+        <li><span class="stype">Deal close</span><a href="https://www.cnn.com/2025/12/18/tech/tiktok-signs-us-sale-deal" target="_blank" rel="noopener">CNN &mdash; TikTok signs deal to spin off U.S. entity (Dec 18, 2025)</a></li>
+        <li><span class="stype">Deal close</span><a href="https://www.axios.com/2026/01/23/tiktok-deal-trump-app-ban" target="_blank" rel="noopener">Axios &mdash; TikTok deal finalized before app ban kicks in (Jan 23, 2026)</a></li>
+      </ul>
+    </section>
+
+    <div class="footer-actions">
+      <a class="btn" href="#" onclick="return false;">Share this card</a>
+      <a class="btn ghost" href="#" onclick="return false;">Challenge this match</a>
+      <a class="btn ghost" href="#" onclick="return false;">View politician profile &rarr;</a>
+    </div>
+
+  </article>
+
+  <p class="editorial-footnote">
+    Card #001 &middot; Last reviewed: May 16, 2026 &middot; Editor: human-verified
+  </p>
+
+</main>
+
+</body>
+</html>
